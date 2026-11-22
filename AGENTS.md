@@ -11,16 +11,16 @@ Swift 6 toolchain, but no credentials or headset; `sh scripts/doctor.sh` checks
 the toolchain without changing it. Build output is checkout-local, so give each
 concurrent task its own checkout.
 
-The gate proves tests and bundle validity, not UI or Bluetooth behavior. For UI
-changes, launch the built app with `--demo` and exercise local alias save and
-clear. Demo mode stays isolated from real aliases and hardware commands. Quit
-only the app instance you launched.
+The gate proves tests and bundle validity. For UI changes, launch the built
+app with `--demo` and exercise local alias save and clear. Demo mode stays
+isolated from real aliases and hardware commands. Quit only the app instance
+you launched.
 
 ## Hardware
 
 Read commands are safe to test against connected QC35 II headphones. Confirm the
 target before changing a pairing or the headphone name; other personal pairings
-are real devices, not test fixtures. Undocumented writes need separate
+are real devices. Undocumented writes need separate
 authorization; never sweep opcodes or probe firmware or debug writes. A
 mutation counts as hardware verified once its action and read-back have both
 run on the headphones.

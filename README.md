@@ -53,8 +53,7 @@ read-only queries and omits device names, addresses, and serial numbers.
 
 ## Protocol
 
-Peer aliases stay local. Bose Connect 25.2 has no supported write path for
-peer names. One authorized SET_GET probe of peer info on firmware 4.8.1
+Bose Connect 25.2 has no supported write path for peer names. One authorized SET_GET probe of peer info on firmware 4.8.1
 returned error 5 (unsupported operator). That rules out the tested path, not
 every undocumented setter. Wire formats live in
 [Protocol.swift](Sources/QuietCore/Protocol.swift).
