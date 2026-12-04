@@ -12,5 +12,4 @@ for tool in swift xcrun sips iconutil codesign plutil; do
 done
 xcrun --find swift >/dev/null
 swift --version
-# Package.swift owns the minimum Swift and deployment versions.
 swift package dump-package >/dev/null

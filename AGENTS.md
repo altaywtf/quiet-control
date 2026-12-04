@@ -6,15 +6,13 @@ Protocol parsing lives in `QuietCore`; UI and transport live in `QuietControl`.
 
 ## Verify
 
-`sh scripts/verify.sh` is the gate, locally and in CI. It needs macOS 14+ and a
-Swift 6 toolchain, but no credentials or headset; `sh scripts/doctor.sh` checks
-the toolchain without changing it. Build output is checkout-local, so give each
-concurrent task its own checkout.
+`sh scripts/verify.sh` is the gate, locally and in CI. It needs no credentials
+or headset; `sh scripts/doctor.sh` checks the toolchain without changing it.
+Build output is checkout-local, so give each concurrent task its own checkout.
 
 The gate proves tests and bundle validity. For UI changes, launch the built
-app with `--demo` and exercise local alias save and clear. Demo mode stays
-isolated from real aliases and hardware commands. Quit only the app instance
-you launched.
+app with `--demo` and exercise local alias save and clear. Quit only the app
+instance you launched.
 
 ## Hardware
 
@@ -25,8 +23,11 @@ authorization; never sweep opcodes or probe firmware or debug writes. A
 mutation counts as hardware verified once its action and read-back have both
 run on the headphones.
 
-Committed artifacts omit device addresses and names. Local aliases stay separate
-from names stored on the headset.
+Local aliases stay separate from names stored on the headset.
+
+## Delivery
+
+Push directly to `main` after `sh scripts/verify.sh` passes.
 
 ## Repository skills
 

@@ -14,8 +14,12 @@ struct QuietControlApp: App {
                         let success = await ProtocolInspection.run()
                         exit(success ? 0 : 1)
                     }
-                    if model.demo { try? model.loadDemo() }
-                    else { model.scan() }
+                    if model.demo {
+                        do { try model.loadDemo() }
+                        catch { model.error = error.localizedDescription }
+                    } else {
+                        model.scan()
+                    }
                     NSApplication.shared.activate(ignoringOtherApps: true)
                 }
         }

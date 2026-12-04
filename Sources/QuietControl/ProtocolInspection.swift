@@ -34,10 +34,15 @@ enum ProtocolInspection {
             }
 
             var discoveredHeaders = Set<String>()
+            var encodeError: Error?
             session.onFrame = { frame in
                 discoveredHeaders.insert("\(frame.group).\(frame.command) op=\(frame.operation) bytes=\(frame.payload.count)")
                 if frame.group == 0 && frame.command == 4 {
-                    print("Function discovery: \(hex((try? frame.encoded()) ?? []))")
+                    do {
+                        print("Function discovery: \(hex(try frame.encoded()))")
+                    } catch {
+                        encodeError = encodeError ?? error
+                    }
                 }
             }
             do {
@@ -46,6 +51,7 @@ enum ProtocolInspection {
                 print("Function discovery: \(error.localizedDescription)")
             }
             session.onFrame = nil
+            if let encodeError { throw encodeError }
             print("Discovery response headers (payloads omitted):")
             for header in discoveredHeaders.sorted() { print("  \(header)") }
 

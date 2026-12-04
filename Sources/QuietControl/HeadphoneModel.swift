@@ -20,7 +20,6 @@ struct HeadphoneChoice: Identifiable, Equatable {
         }, uniquingKeysWith: { first, _ in first })
     }
 
-    /// Keeps the current selection unless it is gone or disconnected while another headset is connected.
     static func selection(keeping current: String, in choices: [HeadphoneChoice]) -> String {
         if let kept = choices.first(where: { $0.id == current }),
            kept.isConnected || !choices.contains(where: \.isConnected) {
@@ -187,9 +186,9 @@ final class HeadphoneModel: ObservableObject {
 
     func loadDemo() throws {
         devices = try [
-            ([0x10, 0x20, 0x30, 0x40, 0x50, 0x60], "MacBook Pro", 3),
-            ([0x20, 0x30, 0x40, 0x50, 0x60, 0x70], "iPhone", 1),
-            ([0x30, 0x40, 0x50, 0x60, 0x70, 0x80], "Old laptop", 0)
+            ([0x02, 0x00, 0x00, 0x00, 0x00, 0x01], "MacBook Pro", 3),
+            ([0x02, 0x00, 0x00, 0x00, 0x00, 0x02], "iPhone", 1),
+            ([0x02, 0x00, 0x00, 0x00, 0x00, 0x03], "Old laptop", 0)
         ].map { bytes, name, status in
             let address = try DeviceAddress(bytes: bytes.map(UInt8.init))
             return try BoseProtocol.device(address.bytes + [UInt8(status), 0, 0] + Array(name.utf8), expected: address)

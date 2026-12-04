@@ -28,11 +28,11 @@ import Testing
 
 @Test func deviceDetailsValidateIdentityAndDecodeFlags() throws {
     let address = try DeviceAddress(bytes: [1, 2, 3, 4, 5, 6])
-    let payload = address.bytes + [3, 0, 0] + Array("altay-mbp".utf8)
+    let payload = address.bytes + [3, 0, 0] + Array("test-mac".utf8)
     let device = try BoseProtocol.device(payload, expected: address)
     #expect(device.isThisMac)
     #expect(device.isConnected)
-    #expect(device.name == "altay-mbp")
+    #expect(device.name == "test-mac")
     #expect(throws: BoseError.self) { try BoseProtocol.device(Array(payload.prefix(8)), expected: address) }
     #expect(throws: BoseError.self) {
         try BoseProtocol.device([6, 5, 4, 3, 2, 1, 0, 0, 0], expected: address)

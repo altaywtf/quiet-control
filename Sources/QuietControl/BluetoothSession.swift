@@ -26,7 +26,7 @@ final class BluetoothSession: NSObject, @preconcurrency IOBluetoothRFCOMMChannel
         }
     }
 
-    // Some QC35 II units, including the gaming edition, omit the "SPP Dev" name from the serial-port record.
+    // SAFETY: Some QC35 II units (including the gaming edition) omit the "SPP Dev" SDP name; keep the SerialPort UUID fallback.
     static func controlService(_ device: IOBluetoothDevice) -> IOBluetoothSDPServiceRecord? {
         let services = device.services as? [IOBluetoothSDPServiceRecord] ?? []
         let serialPort = BluetoothSDPUUID16(kBluetoothSDPUUID16ServiceClassSerialPort.rawValue)

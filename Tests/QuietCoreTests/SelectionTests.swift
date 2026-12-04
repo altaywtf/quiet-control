@@ -22,7 +22,7 @@ import Testing
     let suite = "QuietControlTests.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
-    let address = "10:20:30:40:50:60"
+    let address = "02:00:00:00:00:01"
     defaults.set([address: "Private alias"], forKey: "deviceAliases")
     let model = HeadphoneModel(demo: true, defaults: defaults)
     try model.loadDemo()
@@ -36,8 +36,8 @@ import Testing
 }
 
 @Test func scanPrefersAConnectedHeadset() {
-    let off = HeadphoneChoice(id: "28-11-a5-38-cc-9c", name: "QC35 II", isConnected: false)
-    let on = HeadphoneChoice(id: "60-ab-d2-43-a3-17", name: "QC35 II", isConnected: true)
+    let off = HeadphoneChoice(id: "02-00-00-00-00-01", name: "QC35 II", isConnected: false)
+    let on = HeadphoneChoice(id: "02-00-00-00-00-02", name: "QC35 II", isConnected: true)
     #expect(HeadphoneChoice.selection(keeping: "", in: [off, on]) == on.id)
     #expect(HeadphoneChoice.selection(keeping: off.id, in: [off, on]) == on.id)
     #expect(HeadphoneChoice.selection(keeping: off.id, in: [off]) == off.id)
@@ -46,11 +46,11 @@ import Testing
 
 @Test func duplicateHeadsetNamesShowTheirAddress() {
     let labels = HeadphoneChoice.labels([
-        HeadphoneChoice(id: "28-11-a5-38-cc-9c", name: "QC35 II", isConnected: false),
-        HeadphoneChoice(id: "60-ab-d2-43-a3-17", name: "QC35 II", isConnected: true),
+        HeadphoneChoice(id: "02-00-00-00-00-01", name: "QC35 II", isConnected: false),
+        HeadphoneChoice(id: "02-00-00-00-00-02", name: "QC35 II", isConnected: true),
         HeadphoneChoice(id: "aa-bb-cc-dd-ee-ff", name: "Office", isConnected: true)
     ])
-    #expect(labels["28-11-a5-38-cc-9c"] == "QC35 II (28:11:A5:38:CC:9C) — not connected")
-    #expect(labels["60-ab-d2-43-a3-17"] == "QC35 II (60:AB:D2:43:A3:17)")
+    #expect(labels["02-00-00-00-00-01"] == "QC35 II (02:00:00:00:00:01) — not connected")
+    #expect(labels["02-00-00-00-00-02"] == "QC35 II (02:00:00:00:00:02)")
     #expect(labels["aa-bb-cc-dd-ee-ff"] == "Office")
 }
