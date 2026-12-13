@@ -36,11 +36,12 @@ The app is signed ad hoc, not notarized. No third-party packages or telemetry.
 
 ## Preview and diagnostics
 
-Quit the app before using either launch option:
+Quit Quiet Control before using either option.
+
+### Preview without headphones
 
 ```sh
 open 'dist/Quiet Control.app' --args --demo
-'dist/Quiet Control.app/Contents/MacOS/QuietControl' --inspect-protocol
 ```
 
 Demo mode uses sample devices, keeps aliases in memory, and disables headphone
@@ -48,8 +49,14 @@ commands.
 
 ![Local alias editor](docs/screenshots/local-alias.png)
 
-Protocol inspection requires exactly one Bose headphone connected. It sends
-read-only queries and omits device names, addresses, and serial numbers.
+### Inspect a connected headset
+
+Connect exactly one pair of Bose headphones. Inspection sends read-only queries
+and omits device names, addresses, and serial numbers.
+
+```sh
+'dist/Quiet Control.app/Contents/MacOS/QuietControl' --inspect-protocol
+```
 
 ## Protocol
 
