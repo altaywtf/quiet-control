@@ -2,7 +2,8 @@
 
 Native macOS QC35 II management prototype in Swift 6, SwiftUI, and IOBluetooth.
 Protocol parsing lives in `QuietCore`; UI and transport live in `QuietControl`.
-[README.md](README.md) covers the build, protocol findings, and hardware status.
+[README.md](README.md) covers the build and hardware status;
+[docs/diagnostics.md](docs/diagnostics.md) covers protocol findings.
 
 ## Verify
 
