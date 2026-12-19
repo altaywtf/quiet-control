@@ -1,6 +1,14 @@
-# Quiet Control
+<p align="center">
+  <img src="assets/icon.png" width="72" alt="" />
+</p>
 
-Manage devices paired with your Bose QC35 II headphones from a Mac.
+<h1 align="center">Quiet Control</h1>
+
+<p align="center">
+  Manage devices paired with your Bose QC35 II headphones from a Mac.
+  <br />
+  <a href="#build-and-run"><b>Build and run</b></a> · <a href="#device-controls">Device controls</a>
+</p>
 
 ![Saved devices](docs/screenshots/saved-devices.png)
 
