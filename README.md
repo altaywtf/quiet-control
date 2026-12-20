@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" width="112" alt="" />
+  <img src="assets/banner.png" width="100%" alt="" />
 </p>
 
 <h1 align="center">Quiet Control</h1>
@@ -31,14 +31,14 @@ The app is signed ad hoc, not notarized. No third-party packages or telemetry.
 
 ## Device controls
 
-You can rename the headphones and connect, disconnect or forget other devices.
-Quiet Control protects the current Mac from disconnect and forget actions.
+| Action | Hardware testing |
+| --- | --- |
+| Read paired devices, rename the headphones or forget a device | Tested on QC35 II |
+| Connect or disconnect a device | Awaiting verification |
 
+Quiet Control prevents you from disconnecting or forgetting the current Mac.
 Device aliases stay on this Mac. They don’t change the names the headphones announce.
-
-Reads, renaming and forgetting devices have been tested on hardware.
-Connect and disconnect still need hardware verification. Refresh before retrying
-an action if you’re unsure whether it worked.
+If you’re unsure whether an action worked, choose **Refresh** before trying again.
 
 [Try the demo](docs/diagnostics.md#preview-without-headphones) · [Diagnostics and protocol notes](docs/diagnostics.md) · [Credits](docs/diagnostics.md#credits)
 
