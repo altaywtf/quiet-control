@@ -7,14 +7,14 @@
 <p align="center">
   Manage devices paired with your Bose QC35 II headphones from a Mac.
   <br />
-  <a href="#build-and-run"><b>Build and run</b></a> · <a href="#device-controls">Device controls</a>
+  <a href="#build-and-run"><b>Build and run</b></a> · <a href="docs/diagnostics.md#preview-without-headphones">Try without headphones</a> · <a href="#device-controls">Device controls</a>
 </p>
 
 ![Saved devices](docs/screenshots/saved-devices.png)
 
 ## Build and run
 
-Requires macOS 14 or later and Swift 6 (Xcode or Command Line Tools).
+You need macOS 14 or later and Swift 6 from Xcode or Command Line Tools.
 
 ```sh
 git clone https://github.com/altaywtf/quiet-control.git
@@ -23,11 +23,12 @@ sh scripts/verify.sh
 open 'dist/Quiet Control.app'
 ```
 
-Connect the headphones in System Settings → Bluetooth, then select them in
-Quiet Control and choose **Read headphones**. Allow Bluetooth access if asked.
-Use **Refresh** to read changes.
+1. Open **System Settings → Bluetooth** and connect your headphones.
+2. Select them in Quiet Control and choose **Read headphones**.
+3. Allow Bluetooth access if prompted.
 
-The app is signed ad hoc, not notarized. No third-party packages or telemetry.
+The build script signs the app ad hoc. The app isn’t notarized.
+It uses no third-party packages and collects no telemetry.
 
 ## Device controls
 
@@ -40,6 +41,6 @@ Quiet Control prevents you from disconnecting or forgetting the current Mac.
 Device aliases stay on this Mac. They don’t change the names the headphones announce.
 If you’re unsure whether an action worked, choose **Refresh** before trying again.
 
-[Try the demo](docs/diagnostics.md#preview-without-headphones) · [Diagnostics and protocol notes](docs/diagnostics.md) · [Credits](docs/diagnostics.md#credits)
+[Diagnostics and protocol notes](docs/diagnostics.md) · [Credits](docs/diagnostics.md#credits)
 
 [MIT](LICENSE) · Unaffiliated with Bose.
