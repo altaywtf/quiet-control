@@ -7,7 +7,7 @@
 <p align="center">
   Manage devices paired with your Bose QC35 II headphones from a Mac.
   <br />
-  <a href="#build-and-run"><b>Build and run</b></a> · <a href="docs/diagnostics.md#preview-without-headphones">Try without headphones</a> · <a href="#device-controls">Device controls</a>
+  <a href="#build-and-run"><b>Build&nbsp;and&nbsp;run</b></a> ·&nbsp;<a href="docs/diagnostics.md#preview-without-headphones">Try&nbsp;without&nbsp;headphones</a> ·&nbsp;<a href="#device-controls">Device&nbsp;controls</a>
 </p>
 
 ![Saved devices](docs/screenshots/saved-devices.png)
