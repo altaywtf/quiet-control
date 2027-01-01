@@ -19,4 +19,4 @@ jobs:
           persist-credentials: false
       - run: sh scripts/verify.sh
       - if: ${{ !cancelled() }}
-        uses: uinaf/.github/.github/actions/scan@5f4268347199c4c553f02de23af21d7cebd6355d # v4.14.1
+        uses: uinaf/.github/.github/actions/scan@a1933ca6522773e0e8c030c00a10f2324b91e792 # v7.1.0
