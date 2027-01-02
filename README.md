@@ -5,16 +5,18 @@
 <h1 align="center">Quiet Control</h1>
 
 <p align="center">
-  A Mac prototype for managing devices paired with your Bose QC35 II headphones.
+  Manage devices paired with your Bose QC35 II headphones from a Mac.
   <br />
-  <a href="#build-and-run"><b>Build&nbsp;and&nbsp;run</b></a> ·&nbsp;<a href="docs/diagnostics.md#preview-without-headphones">Try&nbsp;without&nbsp;headphones</a> ·&nbsp;<a href="#device-controls">Device&nbsp;controls</a>
+  <a href="#build-and-run"><b>Build and run</b></a> · <a href="docs/diagnostics.md#preview-without-headphones">Try the demo</a> · <a href="#device-controls">Device controls</a>
 </p>
 
-![Saved devices](docs/screenshots/saved-devices.png)
+<p align="center">
+  <img src="docs/screenshots/saved-devices.png" alt="Quiet Control shows two connected devices and a saved laptop in demo mode." />
+</p>
 
 ## Build and run
 
-You need macOS 14 or later and Swift 6 from Xcode or Command Line Tools.
+This prototype requires macOS 14 or later and Swift 6 from Xcode or Command Line Tools.
 
 ```sh
 git clone https://github.com/altaywtf/quiet-control.git
