@@ -15,12 +15,15 @@ commands.
 
 ## Inspect a connected headset
 
-Connect exactly one pair of Bose headphones. Inspection sends read-only queries
-and omits device names, addresses, and serial numbers.
+Connect exactly one Bose headset, a QC35 II. Read-only inspection omits
+device names, addresses and serial numbers.
 
 ```sh
 'dist/Quiet Control.app/Contents/MacOS/QuietControl' --inspect-protocol
 ```
+
+Exit 0: completed, even with optional queries rejected. Exit 1: stopped.
+Avoid combining flags: inspection precedes `--demo` and contacts hardware.
 
 ## Protocol
 

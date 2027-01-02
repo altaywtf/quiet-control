@@ -1,19 +1,17 @@
 # Quiet Control
 
-Native macOS QC35 II management prototype in Swift 6, SwiftUI, and IOBluetooth.
-Protocol parsing lives in `QuietCore`; UI and transport live in `QuietControl`.
-[README.md](README.md) covers the build and hardware status;
-[docs/diagnostics.md](docs/diagnostics.md) covers protocol findings.
+Keep parsing in `QuietCore`, SwiftUI and IOBluetooth in `QuietControl`.
+See [hardware status](README.md#device-controls) and [protocol findings](docs/diagnostics.md#protocol).
 
 ## Verify
 
-`sh scripts/verify.sh` is the gate, locally and in CI. It needs no credentials
-or headset; `sh scripts/doctor.sh` checks the toolchain without changing it.
-Build output is checkout-local, so give each concurrent task its own checkout.
+`sh scripts/verify.sh` tests and validates the bundle locally and in CI
+without credentials or headphones. `sh scripts/doctor.sh` checks the toolchain
+without changes. Concurrent builds need separate checkouts to avoid output collisions.
 
-The gate proves tests and bundle validity. For UI changes, launch the built
-app with `--demo` and exercise local alias save and clear. Quit only the app
-instance you launched.
+For UI changes, [run `--demo`](docs/diagnostics.md#preview-without-headphones).
+Save and clear a local alias without changing headset names.
+Quit only the instance you launched.
 
 ## Hardware
 
@@ -23,8 +21,6 @@ are real devices. Undocumented writes need separate
 authorization; never sweep opcodes or probe firmware or debug writes. A
 mutation counts as hardware verified once its action and read-back have both
 run on the headphones.
-
-Local aliases stay separate from names stored on the headset.
 
 ## Delivery
 
